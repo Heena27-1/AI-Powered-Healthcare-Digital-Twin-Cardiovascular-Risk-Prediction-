@@ -1,9 +1,9 @@
 @echo off
-title Pushing to GitHub (AI-Digital-Twin)
+title Pushing to GitHub (digital-Twin-with-Explainable-Ai)
 echo ===================================================
-echo   Pushing AI-Digital-Twin to GitHub (ruchitha0424)
+echo   Pushing to GitHub: ruchitha0424/digital-Twin-with-Explainable-Ai
 echo ===================================================
-git remote set-url origin https://github.com/ruchitha0424/AI-Digital-Twin.git
+git remote set-url origin https://github.com/ruchitha0424/digital-Twin-with-Explainable-Ai.git
 git branch -M main
 git push -u origin main
 echo.
