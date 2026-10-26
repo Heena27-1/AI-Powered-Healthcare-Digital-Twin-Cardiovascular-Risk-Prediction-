@@ -32,18 +32,21 @@ app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
 predictor = CardioRiskPredictor()
 
+def to_dict(model_obj):
+    return model_obj.model_dump() if hasattr(model_obj, "model_dump") else model_obj.dict()
+
 class PatientInput(BaseModel):
-    age_years: float = Field(..., example=55.0, description="Age in years")
-    gender: int = Field(..., example=2, description="1=Female, 2=Male")
-    height: float = Field(..., example=170.0, description="Height in cm")
-    weight: float = Field(..., example=80.0, description="Weight in kg")
-    ap_hi: int = Field(..., example=140, description="Systolic Blood Pressure (mmHg)")
-    ap_lo: int = Field(..., example=90, description="Diastolic Blood Pressure (mmHg)")
-    cholesterol: int = Field(..., example=2, description="1=Normal, 2=Above Normal, 3=Well Above Normal")
-    gluc: int = Field(..., example=1, description="1=Normal, 2=Above Normal, 3=Well Above Normal")
-    smoke: int = Field(..., example=0, description="0=Non-smoker, 1=Smoker")
-    alco: int = Field(..., example=0, description="0=No alcohol, 1=Alcohol consumer")
-    active: int = Field(..., example=1, description="0=Inactive, 1=Active")
+    age_years: float = Field(..., json_schema_extra={"example": 55.0}, description="Age in years")
+    gender: int = Field(..., json_schema_extra={"example": 2}, description="1=Female, 2=Male")
+    height: float = Field(..., json_schema_extra={"example": 170.0}, description="Height in cm")
+    weight: float = Field(..., json_schema_extra={"example": 80.0}, description="Weight in kg")
+    ap_hi: int = Field(..., json_schema_extra={"example": 140}, description="Systolic Blood Pressure (mmHg)")
+    ap_lo: int = Field(..., json_schema_extra={"example": 90}, description="Diastolic Blood Pressure (mmHg)")
+    cholesterol: int = Field(..., json_schema_extra={"example": 2}, description="1=Normal, 2=Above Normal, 3=Well Above Normal")
+    gluc: int = Field(..., json_schema_extra={"example": 1}, description="1=Normal, 2=Above Normal, 3=Well Above Normal")
+    smoke: int = Field(..., json_schema_extra={"example": 0}, description="0=Non-smoker, 1=Smoker")
+    alco: int = Field(..., json_schema_extra={"example": 0}, description="0=No alcohol, 1=Alcohol consumer")
+    active: int = Field(..., json_schema_extra={"example": 1}, description="0=Inactive, 1=Active")
     
     # Context fields (Informational only — strictly excluded from model input)
     recent_surgery: Optional[bool] = Field(False, description="Informational context: recent cardiac procedure")
@@ -69,7 +72,7 @@ def health():
 @app.post("/api/predict")
 def predict(patient: PatientInput):
     try:
-        raw_dict = patient.dict()
+        raw_dict = to_dict(patient)
         prediction = predictor.predict(raw_dict)
         explanation = predictor.explain(raw_dict)
         twin_state = build_digital_twin_state(prediction, explanation)
@@ -90,14 +93,14 @@ def predict(patient: PatientInput):
 @app.post("/api/explanation")
 def explain(patient: PatientInput):
     try:
-        return predictor.explain(patient.dict())
+        return predictor.explain(to_dict(patient))
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
 @app.post("/api/simulate")
 def simulate(sim: SimulationInput):
     try:
-        baseline_dict = sim.baseline.dict()
+        baseline_dict = to_dict(sim.baseline)
         simulation_result = run_simulation(predictor, baseline_dict, sim.changes)
         
         # Also compute SHAP for simulated input

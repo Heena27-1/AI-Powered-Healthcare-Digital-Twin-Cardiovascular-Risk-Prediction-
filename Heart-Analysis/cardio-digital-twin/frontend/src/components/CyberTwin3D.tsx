@@ -339,16 +339,11 @@ interface Props {
 }
 
 export function CyberTwin3D({ prediction, patientInput }: Props) {
-  const isFemaleDefault = patientInput ? patientInput.gender === 1 : false;
-  const [isFemaleModel, setIsFemaleModel] = useState<boolean>(isFemaleDefault);
+  // Directly bind 3D human model to patient input biological sex (1 = Female, 2 = Male)
+  // No manual sex toggle is allowed; only the exact matching 3D anatomy model is displayed.
+  const isFemaleModel = patientInput ? patientInput.gender === 1 : false;
   const [autoRotate, setAutoRotate] = useState<boolean>(true);
   const controlsRef = useRef<any>(null);
-
-  React.useEffect(() => {
-    if (patientInput) {
-      setIsFemaleModel(patientInput.gender === 1);
-    }
-  }, [patientInput]);
 
   const riskProb = prediction ? prediction.risk_probability : 0.742;
   const { themeColor, heartEmissive, pulseSpeed, riskLabel } = useMemo(() => {
@@ -396,25 +391,24 @@ export function CyberTwin3D({ prediction, patientInput }: Props) {
           </span>
         </div>
 
-        {/* Gender Model Selector & Risk Indicator */}
+        {/* Model Biological Sex Display & Risk Indicator */}
         <div className="flex items-center gap-2 pointer-events-auto font-mono text-[10px]">
-          <div className="flex items-center bg-[#050814] p-0.5 rounded border border-[#00F0FF]/40">
-            <button
-              onClick={() => setIsFemaleModel(false)}
-              className={`px-2 py-0.5 rounded flex items-center gap-1 transition ${
-                !isFemaleModel ? 'bg-[#00F0FF] text-black font-bold' : 'text-slate-400 hover:text-slate-100'
-              }`}
-            >
-              <User className="w-3 h-3" /> MALE ♂
-            </button>
-            <button
-              onClick={() => setIsFemaleModel(true)}
-              className={`px-2 py-0.5 rounded flex items-center gap-1 transition ${
-                isFemaleModel ? 'bg-[#FF007F] text-white font-bold' : 'text-slate-400 hover:text-slate-100'
-              }`}
-            >
-              <UserCheck className="w-3 h-3" /> FEMALE ♀
-            </button>
+          <div
+            className={`px-2.5 py-1 rounded border font-semibold flex items-center gap-1.5 ${
+              isFemaleModel
+                ? 'bg-[#FF007F]/15 border-[#FF007F]/50 text-[#FF007F]'
+                : 'bg-[#00F0FF]/15 border-[#00F0FF]/50 text-[#00F0FF]'
+            }`}
+          >
+            {isFemaleModel ? (
+              <>
+                <UserCheck className="w-3.5 h-3.5 text-[#FF007F]" /> ♀ FEMALE 3D MODEL
+              </>
+            ) : (
+              <>
+                <User className="w-3.5 h-3.5 text-[#00F0FF]" /> ♂ MALE 3D MODEL
+              </>
+            )}
           </div>
 
           <div

@@ -176,11 +176,6 @@ export function App() {
     }
   };
 
-  const handleGenderToggle = (newGender: number) => {
-    const updatedInput = { ...patientInput, gender: newGender };
-    fetchPrediction(updatedInput);
-  };
-
   useEffect(() => {
     fetchPrediction(patientInput);
   }, []);
@@ -248,28 +243,26 @@ export function App() {
           </button>
         </div>
 
-        {/* Header Controls: Gender Model Selector + Patient Preset Dropdown */}
+        {/* Header Controls: Patient Sex Badge (Input Locked) + Preset Dropdown */}
         <div className="flex items-center gap-3 font-mono text-xs">
-          {/* Prominent Header Gender Toggle */}
-          <div className="flex items-center bg-[#050814] p-0.5 rounded border border-[#00F0FF]/40">
-            <button
-              onClick={() => handleGenderToggle(2)}
-              className={`px-2.5 py-1 rounded flex items-center gap-1 transition ${patientInput.gender === 2
-                  ? 'bg-[#00F0FF] text-black font-bold shadow-[0_0_8px_rgba(0,240,255,0.5)]'
-                  : 'text-slate-400 hover:text-slate-100'
-                }`}
-            >
-              <User className="w-3.5 h-3.5" /> ♂ MALE
-            </button>
-            <button
-              onClick={() => handleGenderToggle(1)}
-              className={`px-2.5 py-1 rounded flex items-center gap-1 transition ${patientInput.gender === 1
-                  ? 'bg-[#FF007F] text-white font-bold shadow-[0_0_8px_rgba(255,0,127,0.5)]'
-                  : 'text-slate-400 hover:text-slate-100'
-                }`}
-            >
-              <UserCheck className="w-3.5 h-3.5" /> ♀ FEMALE
-            </button>
+          {/* Active Biological Sex Badge (Locked to Patient Input) */}
+          <div
+            className={`px-2.5 py-1 rounded border flex items-center gap-1.5 font-bold ${
+              patientInput.gender === 1
+                ? 'bg-[#FF007F]/15 border-[#FF007F]/50 text-[#FF007F]'
+                : 'bg-[#00F0FF]/15 border-[#00F0FF]/50 text-[#00F0FF]'
+            }`}
+            title="Biological Sex specified in Patient Data Intake"
+          >
+            {patientInput.gender === 1 ? (
+              <>
+                <UserCheck className="w-3.5 h-3.5 text-[#FF007F]" /> ♀ FEMALE
+              </>
+            ) : (
+              <>
+                <User className="w-3.5 h-3.5 text-[#00F0FF]" /> ♂ MALE
+              </>
+            )}
           </div>
 
           <div className="flex items-center gap-1.5">

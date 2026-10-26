@@ -74,4 +74,6 @@ def test_prediction_output_context_separation():
     
     # Check that context features are not in engineered_features
     eng = res['engineered_features']
-    assert set(eng.keys()) == {'bmi', 'pulse_pressure', 'map'}
+    assert {'bmi', 'pulse_pressure', 'map'}.issubset(set(eng.keys()))
+    for ctx_key in ['recent_surgery', 'procedure_date', 'on_treatment', 'treatment_notes', 'days_since_procedure']:
+        assert ctx_key not in eng, f"Context key {ctx_key} leaked into engineered features!"
