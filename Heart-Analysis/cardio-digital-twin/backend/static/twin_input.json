@@ -16,7 +16,7 @@
     "procedure_date": "2026-08-15",
     "on_treatment": true,
     "treatment_notes": "Post-PCI Stenting, Statin Therapy",
-    "days_since_procedure": 72
+    "days_since_procedure": 96
   },
   "top_positive_features": [
     {
@@ -47,7 +47,7 @@
     }
   ],
   "model_used": "Tuned Random Forest",
-  "timestamp": "2026-10-26T16:58:33.492275+00:00",
+  "timestamp": "2026-11-19T08:04:34.536009+00:00",
   "simulation_state": "baseline",
   "disclaimer": "This tool provides a general, lifestyle-factor-based cardiovascular risk estimate. It is not validated for postoperative monitoring, complication detection, or assessment of recovery following cardiac surgery or treatment, and does not replace clinical follow-up. Any information about recent surgery or treatment entered by the user is shown for personal context only and is not used by the underlying prediction model."
 }
